@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Toko Saya</title>
+  <!-- SDK Telegram: wajib pertama di head -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 id="businessName">Toko Saya</h1>
+    <p id="tagline"></p>
+    <p id="greeting"></p>
+    <input id="search" type="search" placeholder="Cari produk..." />
+  </header>
+
+  <nav id="categories"></nav>
+  <main id="products"></main>
+
+  <!-- Keranjang -->
+  <section id="cartBox" hidden>
+    <h2>Keranjang</h2>
+    <div id="cartItems"></div>
+    <p class="total">Total: <b id="cartTotal">Rp0</b></p>
+
+    <form id="checkoutForm">
+      <input id="custName" placeholder="Nama kamu" required />
+      <input id="custAddr" placeholder="Alamat / catatan pengiriman" required />
+      <textarea id="custNote" placeholder="Catatan (opsional)"></textarea>
+      <button type="submit">Checkout via WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- Detail produk -->
+  <dialog id="detailDialog">
+    <div id="detailContent"></div>
+    <div class="detail-actions">
+      <button id="detailMinus">−</button>
+      <span id="detailQty">1</span>
+      <button id="detailPlus">+</button>
+      <button id="detailAdd">Tambah ke Keranjang</button>
+    </div>
+    <button id="detailClose">Tutup</button>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
